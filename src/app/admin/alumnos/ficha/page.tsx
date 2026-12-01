@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import { ArrowLeft, CalendarPlus, Mail, Minus, Pencil, Phone, Plus, ShoppingBag } from "lucide-react";
+import { ArrowLeft, CalendarPlus, GraduationCap, Mail, Minus, Pencil, Phone, Plus, ShoppingBag } from "lucide-react";
 import { useDB, useStore } from "@/lib/store";
 import { creditsLeft } from "@/lib/rules";
 import type { Membership } from "@/lib/types";
 import { fmt, formatMoney, PAYMENT_LABEL, timeOf } from "@/lib/utils";
 import { ReservationStatusBadge } from "@/components/domain";
 import { toastDone } from "@/components/toast";
+import { confirmar } from "@/components/confirm-dialog";
 import { Avatar, Badge, Button, Card, Empty, PageHeader, Segmented } from "@/components/ui";
 import { PersonFormModal } from "@/components/admin/person-form";
 import { SellModal } from "@/components/admin/sell-modal";
@@ -37,6 +38,8 @@ function StudentDetail() {
   const db = useDB();
   const adjustCredits = useStore((s) => s.adjustCredits);
   const extendMembership = useStore((s) => s.extendMembership);
+  const upsertUser = useStore((s) => s.upsertUser);
+  const router = useRouter();
   const [editing, setEditing] = useState(0);
   const [selling, setSelling] = useState(0);
   const [tab, setTab] = useState<"reservas" | "compras">("reservas");
@@ -112,6 +115,20 @@ function StudentDetail() {
     );
   };
 
+  // Un profesor que se registró solo entra como alumno: aquí la administración lo vuelve profesor.
+  const makeTeacher = async () => {
+    const ok = await confirmar({
+      title: `¿Hacer profesor a ${user.name}?`,
+      message:
+        "Pasará a la lista de Profesores y la próxima vez que abra la app verá su espacio de profesor. " +
+        "Después ponle su precio por alumno en Profesores.",
+      confirmText: "Hacer profesor",
+    });
+    if (!ok) return;
+    const r = await toastDone(upsertUser({ ...user, role: "teacher", rate: user.rate ?? 0 }), `${user.name} ahora es profesor.`);
+    if (r.ok) router.replace("/admin/profesores");
+  };
+
   return (
     <div>
       <Link href="/admin/alumnos" className="mb-4 inline-flex h-11 items-center gap-1 text-sm text-muted hover:text-ink">
@@ -124,6 +141,9 @@ function StudentDetail() {
           <>
             <Button variant="outline" onClick={() => setEditing((n) => n + 1)}>
               <Pencil size={16} /> Editar
+            </Button>
+            <Button variant="outline" onClick={makeTeacher}>
+              <GraduationCap size={16} /> Hacer profesor
             </Button>
             <Button onClick={() => setSelling((n) => n + 1)}>
               <ShoppingBag size={16} /> Vender paquete

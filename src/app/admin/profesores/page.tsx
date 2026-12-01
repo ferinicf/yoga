@@ -41,6 +41,11 @@ export default function TeachersPage() {
           </Button>
         }
       />
+      <p className="mb-4 rounded-xl bg-brand-soft px-4 py-3 text-sm text-ink">
+        Dos formas de sumar un profesor: dalo de alta aquí con su correo (cuando cree su cuenta con ese correo
+        entra como profesor), o, si ya creó su cuenta, escribe su correo en <b>Nuevo profesor</b> o búscalo en
+        Alumnos y toca <b>Hacer profesor</b>.
+      </p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {teachers.map((t) => {
           const templates = db.templates.filter((x) => x.teacherId === t.id && x.active);

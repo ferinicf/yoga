@@ -6,6 +6,7 @@ import { DEFAULT_TEACHER_SHARE, hasRate } from "@/lib/payouts";
 import type { Role, User } from "@/lib/types";
 import { fmt, formatMoneyCents, uid } from "@/lib/utils";
 import { toast, toastDone } from "@/components/toast";
+import { confirmar } from "@/components/confirm-dialog";
 import { Button, Field, Input, Modal, Textarea, Toggle, phoneError, phoneInputProps } from "@/components/ui";
 
 export const PERSON_COLORS = ["#7C9A92", "#C98B6B", "#8E7CC3", "#D4A373", "#6B9AC4", "#B5838D", "#6D8B74", "#E09F7D"];
@@ -56,30 +57,42 @@ export function PersonFormModal({
     if (!name.trim()) return toast("El nombre es obligatorio.", false);
     const mail = email.trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(mail)) return toast("Escribe un correo válido.", false);
-    if (db.users.some((u) => u.email.toLowerCase() === mail && u.id !== user?.id))
-      return toast("Ya existe una persona con ese correo.", false);
+    const same = db.users.find((u) => u.email.toLowerCase() === mail && u.id !== user?.id);
+    // Un profesor que ya creó su cuenta entra como alumno: la administración lo vuelve profesor con su correo.
+    const convert = role === "teacher" && !user && same?.role === "student" ? same : undefined;
+    if (same && !convert) return toast("Ya existe una persona con ese correo.", false);
+    if (convert) {
+      const ok = await confirmar({
+        title: `¿Hacer profesor a ${convert.name}?`,
+        message: `${convert.email} ya tiene cuenta como alumno. Pasará a ser profesor (con los datos que escribiste) y la próxima vez que abra la app verá su espacio de profesor.`,
+        confirmText: "Hacer profesor",
+      });
+      if (!ok) return;
+    }
     const phoneMsg = phoneError(phone);
     if (phoneMsg) return toast(phoneMsg, false);
     if (birthday && birthday > today) return toast("La fecha de cumpleaños no puede ser futura.", false);
     if (role === "teacher" && rateValue !== undefined && !(Number.isFinite(rateValue) && rateValue >= 0))
       return toast("El precio por alumno debe ser un número de 0 en adelante.", false);
-    const id = user?.id ?? uid("u");
+    const base = user ?? convert;
+    const id = base?.id ?? uid("u");
     const r = await toastDone(upsertUser({
+      ...convert,
       id,
       name: name.trim(),
       email: mail,
       phone: phone.trim(),
       role,
-      code: user?.code ?? uniqueCode(db.users, role),
+      code: base?.code ?? uniqueCode(db.users, role),
       color,
       bio: bio.trim() || undefined,
       notes: notes.trim() || undefined,
       birthday: birthday || undefined,
       active,
-      createdAt: user?.createdAt ?? new Date().toISOString(),
+      createdAt: base?.createdAt ?? new Date().toISOString(),
       // Sin precio se guarda como 0 (en modo real un null no cambiaría el precio anterior).
       rate: role === "teacher" ? Math.round((rateValue ?? 0) * 100) / 100 : user?.rate,
-    }), user ? "Datos actualizados." : role === "teacher" ? "Profesor agregado." : "Alumno registrado.");
+    }), user ? "Datos actualizados." : convert ? `${name.trim()} ahora es profesor.` : role === "teacher" ? "Profesor agregado." : "Alumno registrado.");
     if (!r.ok) return;
     onSaved?.(id);
     onClose();
