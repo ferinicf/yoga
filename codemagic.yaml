@@ -12,7 +12,7 @@
 # Secretos: NUNCA en este archivo, en el repositorio ni en el chat. Viven en Codemagic:
 #   - Llave de la API de App Store Connect "Marea" (Integrations → Developer Portal), solo para esta app.
 #   - Grupo de variables "marea" con CERTIFICATE_PRIVATE_KEY (llave del certificado de distribución de Apple).
-#   - Llave de Android con nombre de referencia "marea_upload" (Code signing identities → Android keystores).
+#   - Grupo "marea_android" con la llave de subida de Android (MAREA_KEYSTORE_B64 y MAREA_KEYSTORE_PASSWORD).
 #
 # Números internos (los dos son enteros que siempre crecen; las tiendas rechazan uno repetido o menor):
 #   - Android versionCode y iOS número de compilación = minutos desde el 1 de enero de 2026 (UTC).
@@ -83,12 +83,12 @@ workflows:
         description: "Versión que verán tus alumnos (p. ej. 1.0.0). Súbela cuando publiques una versión nueva."
         default: "1.0.0"
     environment:
-      android_signing:
-        - marea_upload # llave de subida (flujo android-generar-llave). Codemagic la entrega en CM_KEYSTORE_PATH, etc.
-      # Para que el flujo suba solo a Google Play (opcional, después de la primera subida a mano), crea en el
-      # grupo "marea" la variable secreta GCLOUD_SERVICE_ACCOUNT_CREDENTIALS y quita el # de estas dos líneas:
-      # groups:
-      #   - marea
+      groups:
+        # Llave de subida (flujo android-generar-llave), guardada como variables secretas de la app Marea:
+        #   MAREA_KEYSTORE_B64 (el .jks en base64) y MAREA_KEYSTORE_PASSWORD (alias: marea_upload).
+        # Para que el flujo suba solo a Google Play (opcional), agrega a este grupo la variable secreta
+        # GCLOUD_SERVICE_ACCOUNT_CREDENTIALS.
+        - marea_android
       vars:
         PACKAGE_NAME: mx.marea.app
       node: 22
@@ -103,12 +103,22 @@ workflows:
           fi
           echo "APP_VERSION=$VERSION" >> "$CM_ENV"
           echo "Versión: $VERSION"
-      - name: Revisar la llave de subida
+      - name: Preparar la llave de subida
         script: |
-          if [ -z "${CM_KEYSTORE_PATH:-}" ] || [ ! -f "$CM_KEYSTORE_PATH" ]; then
-            echo "No encontré la llave 'marea_upload'. Súbela en Code signing identities → Android keystores (docs/codemagic.md)."
+          set -e
+          if [ -z "${MAREA_KEYSTORE_B64:-}" ] || [ -z "${MAREA_KEYSTORE_PASSWORD:-}" ]; then
+            echo "Faltan MAREA_KEYSTORE_B64 o MAREA_KEYSTORE_PASSWORD en el grupo marea_android (docs/codemagic.md)."
             exit 1
           fi
+          KS="$HOME/marea-upload.jks"
+          printf '%s' "$MAREA_KEYSTORE_B64" | base64 --decode > "$KS"
+          {
+            echo "CM_KEYSTORE_PATH=$KS"
+            echo "CM_KEYSTORE_PASSWORD=$MAREA_KEYSTORE_PASSWORD"
+            echo "CM_KEY_PASSWORD=$MAREA_KEYSTORE_PASSWORD"
+            echo "CM_KEY_ALIAS=marea_upload"
+          } >> "$CM_ENV"
+          echo "Llave de subida lista."
       - name: Instalar dependencias
         script: npm ci
       - name: Exportar la interfaz (Next.js estático → out/)

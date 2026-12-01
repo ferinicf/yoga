@@ -146,7 +146,7 @@ que descargan tus alumnos. Tú solo tienes la **llave de subida**: le demuestra 
 **Si la pierdes no pierdes la app**: Google la restablece (ver abajo).
 
 La llave se crea **una sola vez** con el flujo `android-generar-llave` de Codemagic y se guarda en Codemagic con el
-nombre `marea_upload` → [codemagic.md, paso 4](codemagic.md#4-llave-de-subida-de-android-flujo-android-generar-llave-una-sola-vez).
+grupo `marea_android` → [codemagic.md, paso 4](codemagic.md#4-llave-de-subida-de-android-flujo-android-generar-llave-una-sola-vez).
 Guarda los tres archivos (`marea-upload.jks`, `upload_certificate.pem` y `LEEME-llave.txt`) en tu gestor de
 contraseñas. Nunca los subas al repositorio ni los mandes por chat.
 
@@ -157,8 +157,8 @@ contraseñas. Nunca los subas al repositorio ni los mandes por chat.
 2. Play Console → Marea → **Prueba y lanzamiento → Configuración → Integridad de la app** → pestaña **Firma de
    apps** → **Solicitar el restablecimiento de la llave de subida** → elige el motivo → sube el
    `upload_certificate.pem` nuevo → envía. Lo hace el propietario de la cuenta (tú).
-3. Cuando Google confirme el cambio (suele tardar unos días), en Codemagic → **Code signing identities → Android
-   keystores** borra la llave `marea_upload` anterior y sube la nueva con el mismo nombre de referencia.
+3. Cuando Google confirme el cambio (suele tardar unos días), en Codemagic → app **Marea** → **Environment
+   variables** → grupo `marea_android`, reemplaza `MAREA_KEYSTORE_B64` y `MAREA_KEYSTORE_PASSWORD` por los de la llave nueva.
    Tus alumnos no notan nada: la llave con la que Google firma la app no cambia.
 
 ---

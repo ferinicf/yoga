@@ -103,20 +103,14 @@ la compilación. Revocar un certificado no afecta a las apps ya publicadas.
 
 ### 4. Llave de subida de Android (flujo `android-generar-llave`, una sola vez)
 
-1. **Start new build** → rama (ver [Lanzar una compilación](#lanzar-una-compilación)) → flujo
-   **Marea - Android (generar llave, una sola vez)** → **Start new build**. Tarda 2 o 3 minutos.
-2. Al terminar, en **Artifacts** descarga los **tres** archivos: `marea-upload.jks` (la llave),
-   `upload_certificate.pem` (su certificado público) y `LEEME-llave.txt` (alias, contraseña y huella).
-3. Codemagic → configuración (de tu cuenta o del equipo) → **codemagic.yaml settings → Code signing identities**
-   → pestaña **Android keystores**:
-   - Sube `marea-upload.jks`.
-   - **Keystore password** y **Key password**: la contraseña de `LEEME-llave.txt` (es la misma).
-   - **Key alias**: `marea_upload`.
-   - **Reference name**: `marea_upload` (exactamente así; es el nombre que usa `codemagic.yaml`).
-   - **Add keystore**.
-4. Guarda los **tres** archivos en tu gestor de contraseñas y bórralos de *Descargas*. **Codemagic no deja volver a
-   descargar la llave** y los Artifacts se borran a los 30 días.
-5. **No vuelvas a correr este flujo.** Una llave nueva no sirve para la app que ya subiste a Google Play. Si algún
+1. Se corre **una sola vez** el flujo **Marea - Android (generar llave, una sola vez)**. Tarda 2 o 3 minutos.
+2. La llave queda guardada en la app **Marea** de Codemagic como variables secretas del grupo
+   **`marea_android`**: `MAREA_KEYSTORE_B64` (el archivo `.jks` en base64) y `MAREA_KEYSTORE_PASSWORD`
+   (alias `marea_upload`). El flujo `android-play` las lee de ahí; no hay que subir nada en *Code signing identities*.
+3. **Respaldo:** en los **Artifacts** de esa compilación descarga los tres archivos (`marea-upload.jks`,
+   `upload_certificate.pem` y `LEEME-llave.txt`) y guárdalos en tu gestor de contraseñas. Codemagic borra los
+   Artifacts a los 30 días y no deja leer las variables secretas.
+4. **No vuelvas a correr este flujo.** Una llave nueva no sirve para la app que ya subiste a Google Play. Si algún
    día pierdes la llave, Google la puede restablecer ([google-play.md](google-play.md#si-algún-día-pierdes-la-llave-o-se-filtra)).
 
 ### 5. Crear la app en App Store Connect
@@ -156,7 +150,7 @@ Así nunca se repite un número, aunque vuelvas a lanzar la misma compilación.
 
 | Mensaje o síntoma | Qué hacer |
 |---|---|
-| *No encontré la llave 'marea_upload'* | Revisa el paso 4: el **Reference name** debe ser `marea_upload`. |
+| *Faltan MAREA_KEYSTORE_B64 o MAREA_KEYSTORE_PASSWORD* | Falta el grupo `marea_android` con la llave (paso 4). |
 | *La versión "…" no es válida* | Escribe solo números con puntos: `1.0.0`. |
 | iOS: falla al inicio con un error de la integración | En Codemagic no hay una llave llamada exactamente `Marea` (paso 2b). |
 | iOS: falla en "Firma" por la llave del certificado | Falta el grupo `marea` o la variable `CERTIFICATE_PRIVATE_KEY` está incompleta (paso 3b). |

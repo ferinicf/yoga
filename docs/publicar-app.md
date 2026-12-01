@@ -114,7 +114,7 @@ Todos en **Codemagic** (y una copia en tu gestor de contraseñas). Nada en el re
 |---|---|---|
 | Llave de la API de App Store Connect, solo de Marea (llave **`Marea`**, archivo `.p8`) | Configuración → Integrations → **Developer Portal** → Manage keys | `ios-testflight` |
 | `CERTIFICATE_PRIVATE_KEY` (llave del certificado de distribución de Apple) | App **Marea** → **Environment variables** → grupo **`marea`**, marcada como **Secret** | `ios-testflight` |
-| Llave de subida de Android (`marea-upload.jks`, alias y contraseña) | **codemagic.yaml settings → Code signing identities → Android keystores**, referencia **`marea_upload`** | `android-play` |
+| Llave de subida de Android (`marea-upload.jks`, alias `marea_upload` y contraseña) | App **Marea** → **Environment variables** → grupo **`marea_android`** (`MAREA_KEYSTORE_B64`, `MAREA_KEYSTORE_PASSWORD`), **Secret** | `android-play` |
 | `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS` *(opcional, para subir solo a Google Play)* | Grupo **`marea`**, **Secret** | `android-play` |
 
 ## Si un secreto se filtra
