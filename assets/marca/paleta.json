@@ -1,0 +1,172 @@
+{
+  "marca": "Marea — dirección A «Ola»",
+  "colores": [
+    {
+      "nombre": "Pacífico",
+      "rol": "primario",
+      "hex": "#0D6B67",
+      "uso": "Color de marca: botones, pestaña activa, enlaces, fondo del ícono. --brand y --brand-text."
+    },
+    {
+      "nombre": "Amanecer",
+      "rol": "acento",
+      "hex": "#D9694A",
+      "uso": "Acento cálido del logo (la ola que sigue) e ilustración. Solo gráficos o texto grande (≥ 24 px), no texto de lectura."
+    },
+    {
+      "nombre": "Durazno",
+      "rol": "acento sobre oscuro",
+      "hex": "#F2A98A",
+      "uso": "El mismo acento sobre Pacífico u Hondo (ícono, logo en negativo)."
+    },
+    {
+      "nombre": "Arena",
+      "rol": "secundario",
+      "hex": "#EADBC3",
+      "uso": "Superficies cálidas: chips, etiquetas, fondos de sección, ilustración."
+    },
+    {
+      "nombre": "Espuma",
+      "rol": "fondo",
+      "hex": "#F7F3EC",
+      "uso": "Fondo general de la app y del material impreso. --bg."
+    },
+    {
+      "nombre": "Concha",
+      "rol": "superficie",
+      "hex": "#FFFDF9",
+      "uso": "Tarjetas y barras sobre Espuma. --surface. También texto sobre Pacífico (--brand-ink)."
+    },
+    {
+      "nombre": "Hondo",
+      "rol": "texto",
+      "hex": "#0F3133",
+      "uso": "Texto principal y fondos oscuros (versión negativa del logo). --ink."
+    },
+    {
+      "nombre": "Bruma",
+      "rol": "texto secundario",
+      "hex": "#56696A",
+      "uso": "Texto secundario, fechas, ayudas. --muted."
+    },
+    {
+      "nombre": "Línea",
+      "rol": "bordes",
+      "hex": "#E3DACB",
+      "uso": "Bordes y divisores. --line."
+    }
+  ],
+  "css": {
+    "--brand": "#0D6B67",
+    "--brand-ink": "#FFFDF9",
+    "--brand-text": "#0D6B67",
+    "--bg": "#F7F3EC",
+    "--surface": "#FFFDF9",
+    "--ink": "#0F3133",
+    "--muted": "#56696A",
+    "--line": "#E3DACB"
+  },
+  "contrastes_wcag": [
+    {
+      "texto": "Hondo",
+      "fondo": "Espuma",
+      "razon": 12.6,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Hondo",
+      "fondo": "Concha",
+      "razon": 13.71,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Bruma",
+      "fondo": "Espuma",
+      "razon": 5.24,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Bruma",
+      "fondo": "Concha",
+      "razon": 5.7,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Blanco #FFFFFF",
+      "fondo": "Pacífico",
+      "razon": 6.33,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Concha",
+      "fondo": "Pacífico",
+      "razon": 6.23,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Hondo (oscuro)",
+      "fondo": "Pacífico",
+      "razon": 2.2,
+      "aa_texto_normal": false,
+      "nota": "No usar: sobre Pacífico el texto va claro."
+    },
+    {
+      "texto": "Pacífico",
+      "fondo": "Espuma",
+      "razon": 5.73,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Pacífico",
+      "fondo": "Concha",
+      "razon": 6.23,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Hondo",
+      "fondo": "Arena",
+      "razon": 10.23,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Espuma",
+      "fondo": "Hondo",
+      "razon": 12.6,
+      "aa_texto_normal": true
+    },
+    {
+      "texto": "Amanecer (gráfico)",
+      "fondo": "Espuma",
+      "razon": 3.13,
+      "aa_texto_normal": false,
+      "nota": "Cumple 3:1 para gráficos y texto grande; no para texto normal."
+    },
+    {
+      "texto": "Durazno (gráfico)",
+      "fondo": "Pacífico",
+      "razon": 3.26,
+      "aa_texto_normal": false,
+      "nota": "Solo gráfico (ícono): cumple 3:1."
+    }
+  ],
+  "tipografia": {
+    "titulos_y_logo": {
+      "familia": "Fraunces",
+      "licencia": "SIL Open Font License 1.1",
+      "ajustes": "SOFT 100, opsz 72, peso 500 en el logo; 500–600 en títulos",
+      "fuente": "https://fonts.google.com/specimen/Fraunces"
+    },
+    "texto": {
+      "familia": "Figtree",
+      "licencia": "SIL Open Font License 1.1",
+      "ajustes": "400 texto, 500–600 botones y etiquetas",
+      "fuente": "https://fonts.google.com/specimen/Figtree"
+    }
+  },
+  "icono": {
+    "fondo": "#0D6B67",
+    "ola": "#F7F3EC",
+    "eco": "#F2A98A",
+    "area_segura": "Toda la caja del símbolo cabe en un círculo del 62% del lienzo (Android: 66 dp de 108 dp = 61%; pedido: ~66%)."
+  }
+}

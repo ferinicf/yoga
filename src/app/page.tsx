@@ -12,6 +12,7 @@ import { toast } from "@/components/toast";
 import { emailLinkOrigin, forwardDone, takeForwardTarget } from "@/app/_lib/enlaces";
 import { takePendingDeepLink } from "@/lib/native";
 import { PRIVACY_PATH, SUPPORT_PATH } from "@/lib/legal";
+import { BrandMark } from "@/components/brand-mark";
 
 const HOME: Record<Role, string> = { admin: "/admin", teacher: "/profesor", student: "/alumno" };
 
@@ -41,9 +42,7 @@ export default function LoginPage() {
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 pb-safe-10 pt-safe-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-brand text-2xl font-bold text-brand-ink">
-            {db.settings.studioName.charAt(0)}
-          </span>
+          <BrandMark size="xl" className="mx-auto mb-4" />
           <h1 className="text-2xl font-semibold tracking-tight">{db.settings.studioName}</h1>
           <p className="mt-1 text-muted">{db.settings.tagline}</p>
         </div>

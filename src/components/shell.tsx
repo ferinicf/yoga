@@ -8,6 +8,7 @@ import { useCurrentUser, useSettings, useStore } from "@/lib/store";
 import type { Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./ui";
+import { BrandMark } from "@/components/brand-mark";
 
 export interface NavItem {
   href: string;
@@ -78,9 +79,7 @@ export function AppShell({ role, root, nav, children }: { role: Role; root: stri
       {/* Riel (iPad vertical) */}
       <aside className="sticky top-0 hidden h-dvh w-24 shrink-0 flex-col border-r border-line bg-surface px-2 py-4 md:flex lg:hidden">
         <div className="mb-4 flex justify-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand text-lg font-bold text-brand-ink">
-            {settings.studioName.charAt(0)}
-          </span>
+          <BrandMark size="lg" />
         </div>
         <nav className="flex flex-1 flex-col gap-1 overflow-y-auto no-scrollbar">{nav.map((n) => sideLink(n, true))}</nav>
         <button onClick={doLogout} className="mt-2 flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] text-muted hover:bg-black/5">
@@ -92,9 +91,7 @@ export function AppShell({ role, root, nav, children }: { role: Role; root: stri
       {/* Barra lateral completa (iPad horizontal y escritorio) */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-surface p-4 lg:flex">
         <div className="mb-6 flex items-center gap-3 px-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand text-lg font-bold text-brand-ink">
-            {settings.studioName.charAt(0)}
-          </span>
+          <BrandMark size="md" />
           <div className="min-w-0">
             <p className="truncate font-semibold leading-tight">{settings.studioName}</p>
             <p className="text-xs text-muted">{ROLE_LABEL[role]}</p>
@@ -122,9 +119,7 @@ export function AppShell({ role, root, nav, children }: { role: Role; root: stri
         <header className="pt-safe sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur md:hidden">
           <div className="flex h-14 items-center justify-between px-4">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-brand-ink">
-                {settings.studioName.charAt(0)}
-              </span>
+              <BrandMark size="sm" />
               <span className="truncate font-semibold">{settings.studioName}</span>
             </div>
             {hasMore ? (

@@ -12,10 +12,11 @@ import { toast, toastDone } from "@/components/toast";
 import { confirmar } from "@/components/confirm-dialog";
 import { Button, Card, Field, Input, PageHeader, Toggle } from "@/components/ui";
 import { NumberInput } from "@/components/admin/number-input";
+import { BrandMark } from "@/components/brand-mark";
 
-const BRAND_PRESETS = ["#5B7F6E", "#7A6A8F", "#B0705A", "#4F6D8A", "#8A7354", "#3F6B6B", "#A15C73", "#2F3E36"];
+const BRAND_PRESETS = ["#0D6B67", "#5B7F6E", "#7A6A8F", "#B0705A", "#4F6D8A", "#8A7354", "#3F6B6B", "#A15C73", "#2F3E36"];
 /** Fondo crema (--bg) y tarjetas (--surface): ahí se ven los enlaces y pestañas en color de marca. */
-const BG_COLORS = ["#f7f5f1", "#ffffff"];
+const BG_COLORS = ["#f7f3ec", "#fffdf9"];
 /** Contraste mínimo recomendable para texto en color de marca (WCAG, texto grande / componentes). */
 const MIN_TEXT_CONTRAST = 3;
 
@@ -124,9 +125,7 @@ export default function SettingsPage() {
             <div className="mt-3 rounded-2xl bg-bg p-3">
               <p className="mb-2 text-xs text-muted">Vista previa</p>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-lg font-bold" style={{ background: s.brandColor, color: ink }}>
-                  {s.studioName.charAt(0)}
-                </span>
+                <BrandMark size="md" style={{ background: s.brandColor, color: ink }} />
                 <span className="rounded-xl px-4 py-2 text-sm font-medium" style={{ background: s.brandColor, color: ink }}>
                   Reservar
                 </span>

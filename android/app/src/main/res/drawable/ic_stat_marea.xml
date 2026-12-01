@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícono de notificaciones (barra de estado): silueta blanca del logotipo de Marea (M + ola). -->
+<!-- Ícono de notificaciones (barra de estado): silueta blanca del símbolo «Ola» de Marea. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="520"
-    android:viewportHeight="520">
-    <group
-        android:translateX="-252"
-        android:translateY="-263">
-        <path
-            android:pathData="M312,590 V360 L512,545 L712,360 V590"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="80"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-        <path
-            android:pathData="M292,690 q55,-34 110,0 t110,0 t110,0 t110,0"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="40"
-            android:strokeLineCap="round" />
-    </group>
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:pathData="M13 59C17.34 51.11 22 23 34 23C45 23 39 43 50 43C61 43 58 23 70 23C81 23 82.9 49.88 87 59"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="9.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M13 79C17.69 75.25 25 65 34 65C42 65 42.5 74 50 74C57.5 74 61 65 70 65C78 65 82.54 74.99 87 79"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

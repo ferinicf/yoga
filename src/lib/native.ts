@@ -324,7 +324,7 @@ export async function openExternal(url: string): Promise<void> {
     return;
   }
   const { Browser } = await import("@capacitor/browser");
-  await Browser.open({ url, toolbarColor: "#F7F5F1", presentationStyle: "popover" });
+  await Browser.open({ url, toolbarColor: "#F7F3EC", presentationStyle: "popover" });
 }
 
 /** Cierra el navegador abierto con openExternal (p. ej. al volver del pago). */

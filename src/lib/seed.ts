@@ -13,7 +13,7 @@ import type {
 import { roomSpots } from "./utils";
 import { classEarnings, DEFAULT_TEACHER_SHARE, payWeek, totals } from "./payouts";
 
-export const DB_VERSION = 3;
+export const DB_VERSION = 4;
 
 /** PRNG determinista para que el demo sea estable. */
 function rng(seed: number) {
@@ -241,7 +241,7 @@ export function createSeed(now = new Date()): DB {
     settings: {
       studioName: "Marea",
       tagline: "Respira, muévete, conecta.",
-      brandColor: "#5B7F6E",
+      brandColor: "#0D6B67",
       address: "Av. Ejemplo 123, Col. Centro, CDMX",
       phone: "55 0000 0000",
       whatsapp: "5500000000",

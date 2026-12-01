@@ -18,7 +18,7 @@ const config: CapacitorConfig = {
   appName: "Marea",
   webDir: "out",
   // Mismo fondo que la app (--bg) para que no haya destellos al abrir o al hacer scroll elástico.
-  backgroundColor: "#F7F5F1",
+  backgroundColor: "#F7F3EC",
   server: {
     // Android sirve la app como https://localhost (contexto seguro: localStorage, crypto, etc.).
     androidScheme: "https",
@@ -34,7 +34,7 @@ const config: CapacitorConfig = {
       // Se oculta desde <NativeBridge/> cuando la app terminó de cargar (con un tope de seguridad).
       launchAutoHide: false,
       launchFadeOutDuration: 250,
-      backgroundColor: "#F7F5F1",
+      backgroundColor: "#F7F3EC",
       showSpinner: false,
       androidScaleType: "CENTER_CROP",
       splashFullScreen: false,
@@ -58,7 +58,7 @@ const config: CapacitorConfig = {
     },
     LocalNotifications: {
       smallIcon: "ic_stat_marea",
-      iconColor: "#5B7F6E",
+      iconColor: "#0D6B67",
       presentationOptions: ["badge", "sound", "banner", "list"],
     },
   },

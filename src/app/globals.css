@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --brand: #5b7f6e;
+  /* Identidad «Ola»: Pacífico (marca), Espuma (fondo), Concha (tarjetas), Hondo (texto), Bruma, Línea. */
+  --brand: #0d6b67;
   --brand-ink: #ffffff;
   /* Marca para texto sobre fondos claros (se oscurece si el color elegido es muy claro). */
   --brand-text: var(--brand);
-  --bg: #f7f5f1;
-  --surface: #ffffff;
-  --ink: #1f2421;
-  --muted: #6b716d;
-  --line: #e7e3dc;
+  --bg: #f7f3ec;
+  --surface: #fffdf9;
+  --ink: #0f3133;
+  --muted: #56696a;
+  --line: #e3dacb;
+  /* Acentos del logo (solo gráficos, no texto de lectura). */
+  --sunrise: #d9694a;
+  --sand: #eadbc3;
 }
 
 @theme inline {
@@ -21,7 +25,8 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -33,7 +38,15 @@ body {
 }
 
 body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
+}
+
+/* Títulos con la serif suave de la marca (Fraunces). */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
 }
 
 /* Tintes de la marca para fondos suaves */

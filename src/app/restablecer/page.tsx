@@ -8,6 +8,7 @@ import { useSettings } from "@/lib/store";
 import { Button, Card, Field, Input, textLinkClass } from "@/components/ui";
 import { toast } from "@/components/toast";
 import { emailLinkOrigin } from "@/app/_lib/enlaces";
+import { BrandMark } from "@/components/brand-mark";
 
 /** checking: revisando el enlace · ready: hay sesión de recuperación · missing: se abrió sin enlace · expired: el enlace ya no sirve. */
 type LinkState = "checking" | "ready" | "missing" | "expired";
@@ -69,9 +70,7 @@ export default function ResetPasswordPage() {
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 pb-safe-10 pt-safe-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-brand text-2xl font-bold text-brand-ink">
-            {settings.studioName.charAt(0)}
-          </span>
+          <BrandMark size="xl" className="mx-auto mb-4" />
           <p className="text-2xl font-semibold tracking-tight">{settings.studioName}</p>
         </div>
         <Card className="p-5">

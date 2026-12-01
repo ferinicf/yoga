@@ -8,6 +8,7 @@ import { useCurrentUser, useSettings, useStore } from "@/lib/store";
 import { CONTACT_EMAIL, DELETE_ACCOUNT_PATH, PRIVACY_PATH, STUDIO_NAME, SUPPORT_PATH, mailtoHref, studioContact, type StudioContact } from "@/lib/legal";
 import { buttonClass, textLinkClass } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/brand-mark";
 
 /**
  * Piezas de las páginas públicas (aviso de privacidad, eliminar cuenta, soporte y 404): se ven
@@ -74,9 +75,7 @@ export function PublicPage({ title, subtitle, children }: { title: string; subti
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-3">
           <BackButton />
           <Link href="/" className="flex min-h-10 items-center gap-2 rounded-xl px-1 font-semibold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-brand-ink" aria-hidden>
-              {studio.charAt(0)}
-            </span>
+            <BrandMark size="sm" />
             {studio}
           </Link>
         </div>
